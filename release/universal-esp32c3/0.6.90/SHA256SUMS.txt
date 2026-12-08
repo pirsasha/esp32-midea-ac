@@ -1,0 +1,4 @@
+2bcd074164e62631f347385fa11a65410cf593b3a35ad50e2e14fb6f36b4b0df  bootloader.bin  size=21232
+c2ef2e32c9401f3941357c34ab8ce328b526f87a22a7abef726a072c3c6d6c33  partition-table.bin  size=3072
+7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f  ota_data_initial.bin  size=8192
+6205fa6e741325bde4d9fc822dfea26b15bb5a7e7cf42bebac611db232da2100  universal_ac_c3_product.bin  size=1771984

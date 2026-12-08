@@ -1,0 +1,32 @@
+{
+  "name": "PirogovX Universal AC ESP32-C6 (Preview)",
+  "version": "0.6.90",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "offset": 0,
+          "path": "bootloader.bin"
+        },
+        {
+          "offset": 32768,
+          "path": "partition-table.bin"
+        },
+        {
+          "offset": 61440,
+          "path": "ota_data_initial.bin"
+        },
+        {
+          "offset": 131072,
+          "path": "universal_ac_c6_product.bin"
+        },
+        {
+          "offset": 3080192,
+          "path": "recovery.bin"
+        }
+      ]
+    }
+  ]
+}

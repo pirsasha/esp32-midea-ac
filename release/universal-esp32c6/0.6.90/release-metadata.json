@@ -1,0 +1,66 @@
+{
+  "firmware_version": "0.6.90",
+  "channel": "webflash-preview",
+  "source_base_sha": "5eb8b39af23a5d7be4645f90ea3b6b1ed97e6f2d",
+  "source_has_local_changes": true,
+  "app_elf_sha256": "665219817908f32ed41a710220a627e46872a704f3acb8b1e3b0ad2908fc033f",
+  "artifacts": [
+    {
+      "name": "bootloader.bin",
+      "size": 22352,
+      "sha256": "e51dac637a9d931b850c05397b4af5b98b826f4e241fbfb901ebe27df41621ed"
+    },
+    {
+      "name": "partition-table.bin",
+      "size": 3072,
+      "sha256": "8c2f9d5d96e6b90355bc12df502e6e2e8d056d7d0c91708aad7ce21e5c3aa4ef"
+    },
+    {
+      "name": "ota_data_initial.bin",
+      "size": 8192,
+      "sha256": "6a9a43dcccf2be0863b8c17900d942705b8e97a54a8b6ed23a628ac814eb6a3e"
+    },
+    {
+      "name": "universal_ac_c6_product.bin",
+      "size": 2826448,
+      "sha256": "acbb3a70c0b6e24c08230ce0a0b5c949e40dd7b926b037947bebeecffe265e55"
+    },
+    {
+      "name": "recovery.bin",
+      "size": 977328,
+      "sha256": "2f69e0c019304fc1346cdb1c0e7754b73a7a4c543e0145f91116b4eb59fcefd2"
+    }
+  ],
+  "fresh_install_only": true,
+  "ota_manifest_changed": false,
+  "partitions": {
+    "otadata": [
+      61440,
+      8192
+    ],
+    "phy_init": [
+      69632,
+      4096
+    ],
+    "zb_storage": [
+      73728,
+      16384
+    ],
+    "zb_fct": [
+      90112,
+      4096
+    ],
+    "ota_0": [
+      131072,
+      2949120
+    ],
+    "factory": [
+      3080192,
+      1048576
+    ],
+    "nvs": [
+      4128768,
+      65536
+    ]
+  }
+}

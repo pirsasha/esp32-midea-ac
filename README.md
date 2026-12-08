@@ -16,7 +16,7 @@ Universal local-first air conditioner control · ESP32 · Home Assistant · MQTT
 
 [![Web installer](https://img.shields.io/badge/Web%20installer-flash.pirogovx.ru-2563eb?style=for-the-badge)](https://flash.pirogovx.ru)
 [![License](https://img.shields.io/badge/License-Apache%202.0-0f766e?style=for-the-badge)](LICENSE)
-[![ESP32](https://img.shields.io/badge/ESP32-C3%20%7C%20C6%20%7C%20H2-e11d48?style=for-the-badge)](https://www.espressif.com/)
+[![ESP32](https://img.shields.io/badge/ESP32-C3%20%7C%20C6-e11d48?style=for-the-badge)](https://www.espressif.com/)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-Local%20control-41BDF5?style=for-the-badge)](https://www.home-assistant.io/)
 
 <br>
@@ -32,87 +32,63 @@ PirogovX replaces compatible air conditioners' original communication modules wi
 **[Install firmware](https://flash.pirogovx.ru) · [Check your model](https://flash.pirogovx.ru) · [GitHub releases](https://github.com/pirsasha/esp32-midea-ac/releases) · [Request support](https://github.com/pirsasha/esp32-midea-ac/issues/new)**
 
 > [!IMPORTANT]
-> This repository is the public home of PirogovX and contains the original open-source Midea UART implementation, integration files and historical firmware packages. The newer universal firmware is distributed as prebuilt images through the web installer; its complete source code is not published here. The Apache-2.0 license applies to the code published in this repository, not automatically to every external firmware build.
+> This repository is the public home of PirogovX and contains the original open-source Midea UART implementation, integration files and historical firmware packages. The newer universal firmware is distributed as prebuilt images through the web installer and the versioned packages below; its complete source code is not published here. The Apache-2.0 license applies to the code published in this repository, not automatically to every external firmware build.
 
-## Choose your firmware
+## Universal firmware 0.6.90 — December 2026
 
-| | Universal PirogovX | Open-source Midea |
+**Preview, fresh installation only.** Old standalone builds are archived; existing OTA channels remain unchanged. Moving to the new C6 flash layout requires a full erase and new setup.
+
+| Board | Integrations | Download |
 |---|---|---|
-| Best for | End users, broad protocol support | Developers, custom builds and Midea OEM |
-| Installation | [Web installer](https://flash.pirogovx.ru) | [Original guide](MIDEA_GUIDE.md) / [Releases](https://github.com/pirsasha/esp32-midea-ac/releases) |
-| Source code | Not fully published | [Source](main) · Apache-2.0 |
-| Compatibility | Multiple protocol families; profile dependent | Midea UART and compatible OEM hardware |
-| Updates | Installer / OTA where supported | Repository packages and compatible Zigbee OTA |
+| ESP32-C6 | Wi-Fi, BLE, MQTT, WQTT, Matter or Zigbee | [0.6.90 bundle](release/universal-esp32c6/0.6.90/) |
+| ESP32-C3 | Wi-Fi, BLE, MQTT, WQTT | [0.6.90 bundle](release/universal-esp32c3/0.6.90/) |
 
-## Air conditioner compatibility
+[Browser installer](https://flash.pirogovx.ru/) · [Universal Zigbee2MQTT converter](zigbee2mqtt/pirogovx-universal-lab.mjs)
 
-The electrical interface and protocol matter more than the brand printed on the case. A brand may ship several incompatible platforms.
+## Protocol registry
 
-| Protocol family | Status / scope |
+17 registered driver variants (not 17 fully validated models):
+
+| Family | Profiles |
 |---|---|
-| Midea UART / OEM (Royal Clima, Kentatsu, Hommyn, Neoline) | Open implementation; universal profiles listed |
-| Midea legacy OSK103 / 0x64 | Dedicated installer profile; some models require pairing |
-| TCL UART | Listed in installer |
-| Haier SmartAir2 / hOn | Haier support listed; verify the exact protocol and model |
-| Hisense / NewTek RS-485 | Dedicated installer profile; appropriate RS-485 interface required |
-| Gree / JAX | Listed in universal installer |
-| Samsung NASA F1/F2 | Listed in universal installer; use the correct electrical interface |
-| Tuya UART / AUX | Development and validation; do not assume production availability |
-| Rusklimat | Compatibility research / community testing |
-| Electrolux | Model-specific requests and research; no blanket compatibility claim |
+| Midea UART / OEM | midea_profile3, midea_profile0, midea_profile2, midea_v3_classic, midea_osk103_legacy |
+| TCL | tcl, tcl_4800 |
+| Haier | haier_smartair2, haier_hon |
+| Hisense | hisense_rs485 |
+| Gree / JAX | gree, gree_4800 |
+| AUX | aux |
+| Tuya UART | tuya |
+| Rusklimat | rusclimate |
+| Samsung | samsung, samsung_nasa |
 
-**Status key:** listed = advertised by the public installer, not proof of physical testing for every model; development/research = not a stable-release promise. A simulator or protocol-vector test is not a physical AC test. See the [compatibility and testing guide](docs/COMPATIBILITY.md) for reporting evidence. The [live installer](https://flash.pirogovx.ru) is the source for available builds.
+Midea profile2 is partial and not auto-probed. Samsung NASA is manual-only and requires a suitable RS-485 interface. Samsung/NASA are excluded from current Zigbee support; Haier and Rusklimat need more Zigbee command testing. Actual capabilities vary by model. [Compatibility and testing](docs/COMPATIBILITY.md).
 
-## Smart home ecosystem
+## What's new
 
-| Integration | How it works |
-|---|---|
-| Home Assistant | Local MQTT Discovery, Zigbee2MQTT or Matter, depending on firmware |
-| MQTT / Node-RED | Your own broker and device-specific command/state topics |
-| Matter | ESP32-C6 builds; exposed features depend on the selected profile and controller |
-| Zigbee2MQTT | C6/H2 Midea router builds, OTA and device state |
-| WQTT / Yandex Alice | Optional WQTT integration; cloud account required for that path |
-| PirogovX Android | Local setup via Wi-Fi/BLE and control; download from the installer |
-| PirogovX Cloud | Separate project for optional remote control; availability depends on the released firmware/app |
-| ZHA | Contributions welcome; do not assume native support |
+- One C6 firmware with mutually exclusive Matter and Zigbee integration modes; C3 universal Wi-Fi without either radio integration.
+- Zigbee2MQTT capability descriptor v6 (converter supports v1–6), profile-specific controls and telemetry.
+- TCL: eight fan modes (Auto, Quiet, Low, Low-Medium, Medium, Medium-High, High, Turbo), Display, Eco, Sleep, Health, Anti-mildew (cooling only), both swing axes.
+- TCL settings preserved on temperature changes; unverified outdoor temperature is not exposed. Clean and I Feel remain unverified.
+- Midea retains its native fan modes, presets and telemetry. Midea/TCL switching was confirmed on test hardware.
+- Capability-aware Web, MQTT and Android controls; laboratory Zigbee startup and radio recovery improvements.
+- Android 1.16-lab is a separate test app; signed production release is separate.
 
-```mermaid
-flowchart LR
-    AC[Air conditioner] <-->|Wired protocol| ESP[ESP32]
-    ESP <-->|Local MQTT| HA[Home Assistant / Node-RED]
-    ESP <-->|Zigbee or Matter| SMART[Smart home controller]
-    ESP <-->|Local Wi-Fi| APP[Android / web UI]
-    ESP -.->|Optional supported service| CLOUD[Cloud integrations]
-```
+## Installation
 
-Depending on the exact device and firmware, capabilities may include power, HVAC mode, target temperature, fan speed, swing, presets, display/beep, room and outdoor temperature, local status feedback and OTA. Unsupported capabilities must not be assumed.
+1. Disconnect AC mains power and detach the ESP from the AC before connecting USB.
+2. Open [flash.pirogovx.ru](https://flash.pirogovx.ru/) in Chrome or Edge, select C6 or C3. Use **Erase device** when migrating to the new C6 layout; settings and pairings will be lost.
+3. Verify supply voltage and signal interface. Cross TX/RX and connect common GND. Typical universal UART pins: C6 TX7/RX6, C3 TX5/RX6; verify configuration. ESP32 GPIO uses 3.3 V logic. Use proper level shifting and never connect RS-485 directly to GPIO.
+4. Configure Wi-Fi/profile in Web or Android. For Zigbee, install the new external converter, restart Zigbee2MQTT, then pair or interview the device.
 
-## ESP32 boards
+[Installation files and checksums](docs/UNIVERSAL_0690.md) · [Historical Midea guide](MIDEA_GUIDE.md).
 
-| Board | Firmware options |
-|---|---|
-| ESP32-C3 | Wi-Fi / MQTT; compatible universal or model-specific profiles |
-| ESP32-C6 | Universal multi-protocol, Wi-Fi / MQTT, selected Matter or Zigbee builds |
-| ESP32-H2 | Dedicated Zigbee Midea builds; no Wi-Fi |
+## Integrations and downloads
 
-Not every protocol/integration combination is offered on every chip. Check the selected build before flashing.
+Local Web, Android and MQTT controls need no cloud. Optional WQTT/Alice and PirogovX Cloud depend on the build. Native ZHA and Zigbee OTA are not claimed for this universal build.
 
-## Install
+New Zigbee identity: `PirogovX / Universal-AC`. The old [esp-ac.js](zigbee2mqtt/esp-ac.js) is for historical ZB-MIDEA-AC devices, not the new universal firmware.
 
-1. Look up the exact indoor-unit model and communication interface at [flash.pirogovx.ru](https://flash.pirogovx.ru).
-2. Connect the correct ESP32 board by USB to a computer running Chrome or Edge and select the matching firmware.
-3. Disconnect USB and air conditioner mains power before wiring. Verify pinout, voltage, signal levels and interface against the selected profile.
-4. Configure the supported integration: local web UI, Android app, MQTT, Matter or Zigbee, according to the build.
-
-**Never reuse pin mappings or flash offsets from another profile.** See the [original Midea wiring and manual flashing guide](MIDEA_GUIDE.md). An apparent USB connector can carry a proprietary interface, not standard USB. ESP32 GPIO uses 3.3 V logic; use an appropriate level shifter or isolated transceiver as required.
-
-## Downloads and updates
-
-- Latest available universal builds: [browser installer](https://flash.pirogovx.ru).
-- Historical packages and Zigbee OTA: [GitHub Releases](https://github.com/pirsasha/esp32-midea-ac/releases), [release/](release/).
-- Zigbee converter: [zigbee2mqtt/esp-ac.js](zigbee2mqtt/esp-ac.js). Upstream converter and image submissions were merged: [converter #12918](https://github.com/Koenkk/zigbee-herdsman-converters/pull/12918), [image #5414](https://github.com/Koenkk/zigbee2mqtt.io/pull/5414). Older Zigbee2MQTT releases may still need the external converter.
-
-GitHub packages are not necessarily the latest universal version. Future public release notes should include board/profile, version, checksums, test status and known limitations.
+[Historical packages](release/) · [Historical GitHub Releases](https://github.com/pirsasha/esp32-midea-ac/releases).
 
 ## Help improve PirogovX
 

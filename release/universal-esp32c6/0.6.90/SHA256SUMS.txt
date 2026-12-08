@@ -1,0 +1,5 @@
+e51dac637a9d931b850c05397b4af5b98b826f4e241fbfb901ebe27df41621ed  bootloader.bin  size=22352
+8c2f9d5d96e6b90355bc12df502e6e2e8d056d7d0c91708aad7ce21e5c3aa4ef  partition-table.bin  size=3072
+6a9a43dcccf2be0863b8c17900d942705b8e97a54a8b6ed23a628ac814eb6a3e  ota_data_initial.bin  size=8192
+acbb3a70c0b6e24c08230ce0a0b5c949e40dd7b926b037947bebeecffe265e55  universal_ac_c6_product.bin  size=2826448
+2f69e0c019304fc1346cdb1c0e7754b73a7a4c543e0145f91116b4eb59fcefd2  recovery.bin  size=977328
