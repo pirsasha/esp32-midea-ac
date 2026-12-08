@@ -2,7 +2,7 @@
 
 [Русский](README_RU.md) · [Project](../README.md)
 
-Community research notes for the universal PirogovX firmware 0.6.90 preview. This is an independent, incomplete description of driver behavior, not an official manufacturer's specification. Electrical compatibility and every feature must be verified on the exact appliance.
+Community research notes for the universal PirogovX firmware C6 0.6.92 / C3 0.6.90 preview. This is an independent, incomplete description of driver behavior, not an official manufacturer's specification. Electrical compatibility and every feature must be verified on the exact appliance.
 
 | Family | Registered variants | Notes |
 |---|---:|---|

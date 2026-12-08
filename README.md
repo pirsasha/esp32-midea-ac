@@ -34,13 +34,13 @@ PirogovX replaces compatible air conditioners' original communication modules wi
 > [!IMPORTANT]
 > This repository is the public home of PirogovX and contains the original open-source Midea UART implementation, integration files and historical firmware packages. The newer universal firmware is distributed as prebuilt images through the web installer and the versioned packages below; its complete source code is not published here. The Apache-2.0 license applies to the code published in this repository, not automatically to every external firmware build.
 
-## Universal firmware 0.6.90 — December 2026
+## Universal firmware — C6 0.6.92 / C3 0.6.90 (December 2026)
 
 **Preview, fresh installation only.** Old standalone builds are archived; existing OTA channels remain unchanged. Moving to the new C6 flash layout requires a full erase and new setup.
 
 | Board | Integrations | Download |
 |---|---|---|
-| ESP32-C6 | Wi-Fi, BLE, MQTT, WQTT, Matter or Zigbee | [0.6.90 bundle](release/universal-esp32c6/0.6.90/) |
+| ESP32-C6 | Wi-Fi, BLE, MQTT, WQTT, Matter or Zigbee | [0.6.92 preview](https://github.com/pirsasha/esp32-midea-ac/releases/tag/v0.6.92) |
 | ESP32-C3 | Wi-Fi, BLE, MQTT, WQTT | [0.6.90 bundle](release/universal-esp32c3/0.6.90/) |
 
 [Browser installer](https://flash.pirogovx.ru/) · [Universal Zigbee2MQTT converter](zigbee2mqtt/pirogovx-universal-lab.mjs)
@@ -82,7 +82,7 @@ Midea profile2 is partial and not auto-probed. Samsung NASA supports passive ide
 3. Verify supply voltage and signal interface. Cross TX/RX and connect common GND. Typical universal UART pins: C6 TX7/RX6, C3 TX5/RX6; verify configuration. ESP32 GPIO uses 3.3 V logic. Use proper level shifting and never connect RS-485 directly to GPIO.
 4. Configure Wi-Fi/profile in Web or Android. For Zigbee, install the new external converter, restart Zigbee2MQTT, then pair or interview the device.
 
-[Installation files and checksums](docs/UNIVERSAL_0690.md) · [Historical Midea guide](MIDEA_GUIDE.md).
+[Installation files and checksums](docs/UNIVERSAL_0692.md) · [0.6.90 archive](docs/UNIVERSAL_0690.md) · [Historical Midea guide](MIDEA_GUIDE.md).
 
 ## Integrations and downloads
 
