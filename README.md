@@ -47,6 +47,8 @@ PirogovX replaces compatible air conditioners' original communication modules wi
 
 ## Protocol registry
 
+[Open protocol knowledge base](protocols/README.md)
+
 17 registered driver variants (not 17 fully validated models):
 
 | Family | Profiles |
@@ -61,7 +63,7 @@ PirogovX replaces compatible air conditioners' original communication modules wi
 | Rusklimat | rusclimate |
 | Samsung | samsung, samsung_nasa |
 
-Midea profile2 is partial and not auto-probed. Samsung NASA is manual-only and requires a suitable RS-485 interface. Samsung/NASA are excluded from current Zigbee support; Haier and Rusklimat need more Zigbee command testing. Actual capabilities vary by model. [Compatibility and testing](docs/COMPATIBILITY.md).
+Midea profile2 is partial and not auto-probed. Samsung NASA supports passive identification or manual selection (no active probes) and requires a suitable RS-485 interface. Samsung/NASA are excluded from current Zigbee support; Haier and Rusklimat need more Zigbee command testing. Actual capabilities vary by model. [Compatibility and testing](docs/COMPATIBILITY.md).
 
 ## What's new
 

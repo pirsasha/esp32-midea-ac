@@ -1,0 +1,44 @@
+[
+  {
+    "protocol": "midea",
+    "id": "midea-b1-short",
+    "evidence": "reference driver discovery vector",
+    "hex": "AA 0D AC 00 00 00 00 00 00 03 B1 00 C6 CD"
+  },
+  {
+    "protocol": "tcl",
+    "id": "tcl-poll",
+    "evidence": "reference driver poll",
+    "hex": "BB 00 01 04 02 01 00 BD"
+  },
+  {
+    "protocol": "aux",
+    "id": "aux-heartbeat",
+    "evidence": "observed UART heartbeat, no device identifiers",
+    "hex": "BB 00 01 00 00 01 00 00 43 FE"
+  },
+  {
+    "protocol": "hisense-logical",
+    "id": "hisense-poll",
+    "evidence": "reference driver logical poll",
+    "hex": "F4 F5 00 40 0C 00 00 01 01 FE 01 00 00 66 00 00 00 01 B3 F4 FB"
+  },
+  {
+    "protocol": "rusclimate",
+    "id": "rus-poll",
+    "evidence": "reference driver poll",
+    "hex": "AA 02 01 AD"
+  },
+  {
+    "protocol": "tuya",
+    "id": "tuya-heartbeat",
+    "evidence": "synthetic framing-only heartbeat",
+    "hex": "55 AA 00 00 00 00 FF"
+  },
+  {
+    "protocol": "gree",
+    "id": "gree-framing",
+    "evidence": "synthetic framing-only example, not an AC command",
+    "hex": "7E 7E 02 00 02"
+  }
+]

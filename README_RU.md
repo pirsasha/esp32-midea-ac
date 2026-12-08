@@ -49,6 +49,8 @@ PirogovX заменяет штатный модуль связи совмест�
 
 17 зарегистрированных вариантов драйверов, а не 17 гарантированно поддерживаемых моделей.
 
+[Open protocol knowledge base / База протоколов](protocols/README_RU.md)
+
 | Семейство | Профили |
 |---|---|
 | Midea UART / OEM | midea_profile3, midea_profile0, midea_profile2, midea_v3_classic, midea_osk103_legacy |
@@ -61,7 +63,7 @@ PirogovX заменяет штатный модуль связи совмест�
 | Rusklimat | rusclimate |
 | Samsung | samsung, samsung_nasa |
 
-Midea profile2 — частичная реализация без автоопроса. Samsung NASA (F1/F2) выбирается вручную и требует интерфейс RS-485. Samsung/NASA исключены из текущей поддержки Zigbee. Haier и Rusklimat требуют дополнительных проверок команд Zigbee. Возможности зависят от конкретной модели. [Совместимость и тестирование](docs/COMPATIBILITY_RU.md).
+Midea profile2 — частичная реализация без автоопроса. Samsung NASA (F1/F2) определяется пассивно или выбирается вручную (без активных проб) и требует интерфейс RS-485. Samsung/NASA исключены из текущей поддержки Zigbee. Haier и Rusklimat требуют дополнительных проверок команд Zigbee. Возможности зависят от конкретной модели. [Совместимость и тестирование](docs/COMPATIBILITY_RU.md).
 
 ## Что нового
 
